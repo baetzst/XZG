@@ -68,6 +68,7 @@ const char *socketPortKey = "socketPort";
 const char *tempOffsetKey = "tempOffset";
 const char *disableLedUSBKey = "disableLedUSB";
 const char *disableLedPwrKey = "disableLedPwr";
+const char *disableMdnsKey = "disableMdns";
 const char *disableLedsKey = "disableLeds";
 const char *refreshLogsKey = "refreshLogs";
 const char *hostnameKey = "hostname";

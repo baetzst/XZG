@@ -124,6 +124,10 @@
   "p": {
     "ge": {
       "desc": "Allgemeine Einstellungen",
+      "mdns": {
+        "n": "mDNS abschalten",
+        "h": "Wirkt nach einem Neustart. Der .local-Name und die automatische Erkennung entfallen dann."
+      },
       "host": {
         "n": "Hostname",
         "ph": "Zugriff zum Gerät über das Netzwerk mit name.local",

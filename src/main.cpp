@@ -678,6 +678,11 @@ void mDNS_start()
 
   const char *http = "_http";
   const char *tcp = "_tcp";
+  if (systemCfg.disableMdns)
+  {
+    LOGI("mDNS responder disabled by config");
+    return;
+  }
   if (!mDNS.begin(systemCfg.hostname))
   {
     LOGD("Error setting up mDNS responder!");

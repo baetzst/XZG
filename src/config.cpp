@@ -355,6 +355,7 @@ void saveSystemConfig(const SystemConfigStruct &config)
     preferences.putInt(tempOffsetKey, config.tempOffset);
     preferences.putBool(disableLedUSBKey, config.disableLedUSB);
     preferences.putBool(disableLedPwrKey, config.disableLedPwr);
+    preferences.putBool(disableMdnsKey, config.disableMdns);
     preferences.putInt(refreshLogsKey, config.refreshLogs);
     preferences.putString(hostnameKey, config.hostname);
     preferences.putString(timeZoneKey, config.timeZone);
@@ -394,6 +395,7 @@ void loadSystemConfig(SystemConfigStruct &config)
     config.tempOffset = preferences.getInt(tempOffsetKey, 0);
     config.disableLedUSB = preferences.getBool(disableLedUSBKey, false);
     config.disableLedPwr = preferences.getBool(disableLedPwrKey, false);
+    config.disableMdns = preferences.getBool(disableMdnsKey, false);
     config.refreshLogs = preferences.getInt(refreshLogsKey, 2);
     strlcpy(config.timeZone, preferences.getString(timeZoneKey, NTP_TIME_ZONE).c_str(), sizeof(config.timeZone));
     strlcpy(config.ntpServ1, preferences.getString(ntpServ1Key, NTP_SERV_1).c_str(), sizeof(config.ntpServ1));
@@ -472,6 +474,8 @@ void updateConfiguration(WebServer &serverWeb, SystemConfigStruct &configSys, Ne
             configSys.keepWeb = serverWeb.hasArg(keepWebKey) == true;*/
 
             configSys.disableLedPwr = serverWeb.hasArg(disableLedPwrKey) == true;
+            
+            configSys.disableMdns = serverWeb.hasArg(disableMdnsKey) == true;
 
             configSys.disableLedUSB = serverWeb.hasArg(disableLedUSBKey) == true;
 
@@ -947,6 +951,7 @@ void serializeSystemConfigToJson(const SystemConfigStruct &config, JsonObject ob
     obj[tempOffsetKey] = config.tempOffset;
     obj[disableLedUSBKey] = config.disableLedUSB;
     obj[disableLedPwrKey] = config.disableLedPwr;
+    obj[disableMdnsKey] = config.disableMdns;
     obj[refreshLogsKey] = config.refreshLogs;
     obj[hostnameKey] = config.hostname;
     obj[timeZoneKey] = config.timeZone;

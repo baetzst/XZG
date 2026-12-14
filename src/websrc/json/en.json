@@ -71,6 +71,10 @@
     },
     "ge": {
       "desc": "Settings",
+      "mdns": {
+        "n": "Disable mDNS",
+        "h": "Takes effect after a reboot. The .local name and automatic discovery stop working."
+      },
       "host": {
         "n": "Hostname",
         "ph": "Access device over network using this name.local",

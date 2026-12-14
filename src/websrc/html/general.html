@@ -11,6 +11,10 @@
                                         data-r2v="hostname" class="form-control" id="hostname" name="hostname"
                                         minlength="3" maxlength="50" pattern="^[a-zA-Z0-9]+([\-]?[a-zA-Z0-9]+)*$"
                                         data-i18n="p.ge.host.ph[placeholder];p.ge.host.tt[title]" required></div>
+                                        <div class="form-check pt-2 form-switch two_cols_switch mb-2"><input class="form-check-input"
+                                                id="disableMdns" type="checkbox" role="switch" name="disableMdns"
+                                                data-r2v="checkedDisableMdns"> <label class="form-check-label" for="disableMdns"
+                                                data-i18n="p.ge.mdns.n"></label><div class="form-text" data-i18n="p.ge.mdns.h"></div></div>
                                 <div class="mb-2"><label for="refreshLogs" data-i18n="p.ge.refresh.n"></label> <input
                                         data-r2v="refreshLogs" class="form-control" id="refreshLogs" type="number"
                                         name="refreshLogs" min="1" max="30" step="1"

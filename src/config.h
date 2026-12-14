@@ -224,6 +224,7 @@ struct SystemConfigStruct
 
   bool disableLedUSB;
   bool disableLedPwr;
+  bool disableMdns; // do not start the mDNS responder
 
   int refreshLogs;
   char hostname[50];

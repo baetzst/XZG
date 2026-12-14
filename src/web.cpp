@@ -1380,6 +1380,11 @@ void handleGeneral()
         doc["checkedDisableLedUSB"] = checked;
     }
 
+    if (systemCfg.disableMdns)
+    {
+        doc["checkedDisableMdns"] = checked;
+    }
+
     doc[hostnameKey] = systemCfg.hostname;
     doc[refreshLogsKey] = systemCfg.refreshLogs;
 

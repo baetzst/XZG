@@ -1,0 +1,40 @@
+name: Build mDNS switch
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - mdns-switch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: "recursive"
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --upgrade platformio==6.2.0
+
+      - run: pio run
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xzg-mdns-switch
+          path: |
+            bin/XZG_*.ota.bin
+            bin/XZG_*.fs.bin
+            bin/XZG_*.full.bin
+          if-no-files-found: error
